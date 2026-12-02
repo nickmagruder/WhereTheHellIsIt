@@ -4,7 +4,7 @@ A cross-platform app for tracking physical items and their locations, with photo
 
 **Stack:** React Native (Expo) + Next.js · AWS AppSync (GraphQL) · Aurora Serverless v2 (PostgreSQL) · AWS Cognito · AWS CDK
 
-See `tutorial.md` for a step-by-step build log and `CLAUDE.md` for the full architecture reference.
+See `tutorial.md` for a step-by-step build log and `AGENTS.md` for the full architecture reference.
 
 ---
 
