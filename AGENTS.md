@@ -19,7 +19,7 @@ rules; this project's only exceptions are the ones listed for it under
 - Memory, rules and standards live in files, never in a tool's own store:
   don't save to or rely on Codex memories, Copilot Memory, Claude Code's
   auto-memory folder or any other in-app memory or sidecar. When a tool
-  offers to remember something, write it here instead.
+  offers to remember something, write it to `memory/` instead.
 - `memory/MEMORY.md`: this project's memory index, one line per memory; each
   memory is its own file with frontmatter `name`, `description` and `type`
   (clankers `global/AGENTS.md` "Memory"). `memory/local/` is gitignored, for
