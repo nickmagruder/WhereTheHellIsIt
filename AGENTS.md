@@ -6,10 +6,25 @@
 
 ## Shared standards (clankers)
 
-Universal standards, skills and agents come from the **clankers** repo
-(<https://github.com/nickmagruder/clankers>, local: `~/.claude/clankers`) and
-load globally. This file holds only what is specific to this project and wins
-on conflict. All projects: `~/.claude/clankers/registry/PROJECTS.md`.
+Check clankers first. Universal standards, skills and agents come from the
+**clankers** repo (<https://github.com/nickmagruder/clankers>, local:
+`~/.claude/clankers`) and load globally: git, PRs, AI review, issues and docs
+follow `~/.claude/clankers/standards/` here as in every repo. This file holds
+only facts specific to this project and doesn't restate or override those
+rules; this project's only exceptions are the ones listed for it under
+"Exceptions to clankers standards" in `~/.claude/clankers/registry/PROJECTS.md`.
+
+## Memory
+
+- Memory, rules and standards live in files, never in a tool's own store:
+  don't save to or rely on Codex memories, Copilot Memory, Claude Code's
+  auto-memory folder or any other in-app memory or sidecar. When a tool
+  offers to remember something, write it here instead.
+- `memory/MEMORY.md`: this project's memory index, one line per memory; each
+  memory is its own file with frontmatter `name`, `description` and `type`
+  (clankers `global/AGENTS.md` "Memory"). `memory/local/` is gitignored, for
+  facts that mustn't be committed. Read both indexes at the start of a
+  session; `CLAUDE.md` imports them.
 
 ## Working Rules
 
@@ -19,7 +34,7 @@ on conflict. All projects: `~/.claude/clankers/registry/PROJECTS.md`.
 
 1. Add an entry to the README changelog (newest at top — this also serves as the git commit message)
 2. Check for problems in the work just done
-3. Update CLAUDE.md, README.md, ARCHITECTURE.md, and tutorial.md as needed
+3. Update AGENTS.md, README.md, ARCHITECTURE.md, and tutorial.md as needed
 4. Update memory files if anything relevant changed
 5. Update PLAN.md — mark any completed sub-steps with ✅ and any newly started/incomplete ones with ⬜
 
