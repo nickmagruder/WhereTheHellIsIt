@@ -39,4 +39,10 @@ describe('validateEnv', () => {
         '  S3_PHOTOS_BUCKET: S3_PHOTOS_BUCKET is required',
     );
   });
+
+  it('names a variable that is not set at all', () => {
+    vi.stubEnv('COGNITO_USER_POOL_ID', undefined);
+
+    expect(() => validateEnv()).toThrow(/^ {2}COGNITO_USER_POOL_ID: .+/m);
+  });
 });
