@@ -337,7 +337,7 @@ Neither can be fixed by upgrading our direct dependencies — the owning package
 
 After adding this, run `pnpm install` to regenerate the lockfile. The overrides get written into `pnpm-lock.yaml` and CI then picks them up via `--frozen-lockfile`.
 
-The `tar` jump from v6 → v7 is a major version, but `@expo/cli` uses tar only for package extraction (trusted npm registry sources), so the API surface it relies on is stable across versions. Confirm by running `pnpm turbo test` after install — if @expo/cli breaks, the error will surface there.
+**Correction (2026-12-23):** forcing a newer major version of `tar` is not safe for `@expo/cli` 0.22. It reads `tar`'s default export, which `tar` 7 and later don't have, so unpacking a template (for example in `expo prebuild`) should fail. `pnpm turbo test` doesn't catch this, because no test runs that code. We keep the override for the security fixes and expect an Expo SDK upgrade to resolve it.
 
 ### Later: a bigger audit cleanup (2026-12-23)
 
