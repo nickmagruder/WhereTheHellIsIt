@@ -12,6 +12,16 @@ See `tutorial.md` for a step-by-step build log and `AGENTS.md` for the full arch
 
 > Newest entries at top.
 
+### 2026-12-23
+
+Fix most of the `pnpm audit` failure (#11)
+
+- Raised direct dependencies: `next` 15.5.31, `aws-cdk-lib` 2.279.0 with the matching `aws-cdk` CLI, `vitest` 4, `zod` 4, `drizzle-orm` 0.45 and `@graphql-codegen/cli` 7
+- Refreshed vulnerable transitive packages in the lockfile
+- Overrides: `tar` raised to `^8.2.0`; added scoped ones for `postcss` (under `next` and `@expo/metro-config`) and `@xmldom/xmldom` (under `@expo/plist`)
+- `validateEnv` uses zod 4's `error.issues`, and now has tests
+- Still open: 3 high advisories in `image-size` and `decode-uri-component`, which come in through Expo SDK 52
+
 ### 2026-03-17 (7)
 
 Phase 1.2: Drizzle Schema
