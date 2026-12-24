@@ -9,10 +9,12 @@
 Check clankers first. Universal standards, skills and agents come from the
 **clankers** repo (<https://github.com/nickmagruder/clankers>, local:
 `~/.claude/clankers`) and load globally: git, PRs, AI review, issues and docs
-follow `~/.claude/clankers/standards/` here as in every repo. This file holds
-only facts specific to this project and doesn't restate or override those
-rules; this project's only exceptions are the ones listed for it under
-"Exceptions to clankers standards" in `~/.claude/clankers/registry/PROJECTS.md`.
+follow `~/.claude/clankers/standards/` here as in every repo. Tools that don't
+auto-load `global/AGENTS.md` must read `~/.claude/clankers/global/AGENTS.md`
+and the relevant standard at session start before acting. This file holds only
+facts specific to this project and doesn't restate or override those rules;
+this project's only exceptions are the ones listed for it under "Exceptions to
+clankers standards" in `~/.claude/clankers/registry/PROJECTS.md`.
 
 ## Memory
 
@@ -28,15 +30,32 @@ rules; this project's only exceptions are the ones listed for it under
 
 ## Working Rules
 
-- **Git is handled by the user.** Do not run any git commands (commit, push, branch, etc.).
+- **Git, PRs and AI review:** clankers `standards/git.md`. CI (`ci.yml`)
+  runs on every PR; for its `pnpm audit` failure see #15.
+- **This repo is public:** keep secrets, personal details and local
+  settings out of every tracked file, `AGENTS.md`, `CLAUDE.md` and
+  `memory/` included.
+- **Deploys:** both deploy jobs are disabled (`if: false`).
+  `deploy-staging.yml` would deploy on every push to `main` once enabled
+  (`PLAN.md` Phase 3+), and `deploy-prod.yml` is a manual
+  `workflow_dispatch` (`PLAN.md` Phase 11). Never dispatch `deploy-prod` or enable either job unless Nick asks.
+- **Tracking:** clankers `standards/github.md`. Issues go on the
+  [Where the Hell Is it? board](https://github.com/users/nickmagruder/projects/4)
+  (`gh project item-add 4 --owner nickmagruder --url <url>`).
+- **End of every task:** clankers `global/AGENTS.md` "End of every task".
+  This repo's specifics: the README changelog is newest at top; update
+  `AGENTS.md` (this architecture reference), `README.md` and `tutorial.md`
+  where affected; in `PLAN.md`, mark completed sub-steps ✅ and newly
+  started or incomplete ones ⬜.
 
-**At the end of every task, Claude MUST:**
+## Key files
 
-1. Add an entry to the README changelog (newest at top — this also serves as the git commit message)
-2. Check for problems in the work just done
-3. Update AGENTS.md, README.md, ARCHITECTURE.md, and tutorial.md as needed
-4. Update memory files if anything relevant changed
-5. Update PLAN.md — mark any completed sub-steps with ✅ and any newly started/incomplete ones with ⬜
+- `README.md`: overview, changelog (newest at top)
+- `PLAN.md`: phased build plan with ✅/⬜ marks
+- `tutorial.md`: step-by-step build log
+- `memory/MEMORY.md`: agent memory index
+- `.github/workflows/`: `ci.yml` (lint, type-check, test, CDK synth, audit), `deploy-staging.yml`, `deploy-prod.yml` (both deploys disabled)
+- Code entry points, some still planned: "Critical Files" below
 
 ---
 

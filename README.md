@@ -12,6 +12,14 @@ See `tutorial.md` for a step-by-step build log and `AGENTS.md` for the full arch
 
 > Newest entries at top.
 
+### 2026-12-23 (2)
+
+Follow clankers standards (#6)
+
+- Agents follow the standard git flow in clankers `standards/git.md`: branch, commit, push, open the PR and get an AI review. "Git is handled by the user" is gone
+- `AGENTS.md` working rules keep only this repo's facts: public repo, disabled deploys, the project board, changelog order and PLAN.md marks. The end-of-task steps point to clankers
+- `AGENTS.md` also lists the key files, and tells tools that don't load the global rules to read them first
+
 ### 2026-12-23
 
 Fix most of the `pnpm audit` failure (#11)
