@@ -107,7 +107,7 @@ The repo is a Turborepo monorepo with `pnpm` workspaces:
 where-the-hell-is-it/
 ├── apps/
 │   ├── web/       Next.js 15
-│   └── mobile/    Expo SDK 52+ (managed workflow)
+│   └── mobile/    Expo SDK 58 (managed workflow)
 ├── packages/
 │   ├── graphql/   schema.graphql + codegen output
 │   ├── db/        Drizzle schema + migrations
@@ -337,7 +337,7 @@ Neither can be fixed by upgrading our direct dependencies — the owning package
 
 After adding this, run `pnpm install` to regenerate the lockfile. The overrides get written into `pnpm-lock.yaml` and CI then picks them up via `--frozen-lockfile`.
 
-**Correction (2026-12-23):** forcing a newer major version of `tar` is not safe for `@expo/cli` 0.22. It reads `tar`'s default export, which `tar` 7 and later don't have, so unpacking a template (for example in `expo prebuild`) should fail. `pnpm turbo test` doesn't catch this, because no test runs that code. We keep the override for the security fixes and expect an Expo SDK upgrade to resolve it.
+**Correction (2026-12-23):** forcing a newer major version of `tar` is not safe for `@expo/cli` 0.22. It reads `tar`'s default export, which `tar` 7 and later don't have, so unpacking a template (for example in `expo prebuild`) fails. `pnpm turbo test` doesn't catch this, because no test runs that code. The Expo SDK 58 upgrade below removes the override.
 
 ### Later: a bigger audit cleanup (2026-12-23)
 
@@ -351,6 +351,15 @@ Two things needed a change along the way:
 
 - zod 4 removed `ZodError.errors`, so `packages/config/src/env.ts` reads `error.issues`.
 - The `aws-cdk` CLI must be new enough to read what `aws-cdk-lib` writes, so raise both together. Otherwise `cdk synth` stops with "Cloud assembly schema version mismatch".
+
+### Upgrading Expo to clear the last advisories (2026-12-24)
+
+Three high advisories were left, in `image-size` and `decode-uri-component`. Both came in through Expo SDK 52. We resolved a lockfile for each later SDK in a scratch copy and audited it: SDK 58 was the first with none. Expo recommends upgrading one SDK at a time, but our mobile app is still a stub, so we went straight there.
+
+1. **Update the mobile app.** Set `expo` to the new version, then run `npx expo install --fix` in `apps/mobile` to match the packages it pins. Expo Router's peer packages are listed there too: `expo-linking`, `expo-constants`, `react-native-screens`, `react-native-safe-area-context`, `react-dom` and `@expo/metro-runtime`.
+2. **Update every package that uses React Native.** `packages/ui-mobile` accepts any React Native from 0.76, so the lockfile kept 0.76.9 for it, and two of the advisories with it. Matching dev dependencies fix that.
+3. **Remove overrides that are no longer needed.** The Expo CLI doesn't use `tar` any more, and the patched `postcss` and `@xmldom/xmldom` now resolve without help.
+4. **Test what CI doesn't.** Run `npx expo-doctor` and `npx expo prebuild --no-install` in a throwaway copy with an `app.json`, so the native folders aren't committed. Check that the `android` folder exists: on SDK 52 with the `tar` override, the command failed but still exited with code 0. iOS prebuild needs macOS or Linux.
 
 ### Gotcha: pnpm version conflict in CI
 

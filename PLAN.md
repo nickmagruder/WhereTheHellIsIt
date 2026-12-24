@@ -703,7 +703,7 @@ Triggered by S3 PUT on photos bucket:
 ```text
 apps/mobile/
   src/
-    app/                    # Expo Router v3 (file-based)
+    app/                    # Expo Router (file-based)
       _layout.tsx           # Root — auth provider, navigation
       (auth)/
         index.tsx           # Sign in screen

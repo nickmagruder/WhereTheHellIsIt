@@ -12,6 +12,17 @@ See `tutorial.md` for a step-by-step build log and `AGENTS.md` for the full arch
 
 > Newest entries at top.
 
+### 2026-12-24
+
+Upgrade to Expo SDK 58 (#15)
+
+- `apps/mobile` moves from Expo SDK 52 to 58: `expo-router` 58.1, React Native 0.88 and React 19.3, plus the peer packages Expo Router needs
+- `packages/ui-mobile` has matching `react` and `react-native` dev dependencies, so the lockfile doesn't keep an older React Native
+- `pnpm audit --audit-level=high` passes: 0 high advisories, down from 3
+- Removed the `tar`, `@expo/metro-config>postcss` and `@expo/plist>@xmldom/xmldom` overrides. The `tar` one broke `expo prebuild`, which now works for Android
+- Node 22.13 or newer is required (React Native 0.88)
+- Not tested: native builds, devices, iOS prebuild and NativeWind
+
 ### 2026-12-23 (2)
 
 Follow clankers standards (#6)
