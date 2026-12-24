@@ -37,8 +37,8 @@ clankers standards" in `~/.claude/clankers/registry/PROJECTS.md`.
   `memory/` included.
 - **Deploys:** both deploy jobs are disabled (`if: false`).
   `deploy-staging.yml` would deploy on every push to `main` once enabled
-  (Phase 3+), and `deploy-prod.yml` is a manual `workflow_dispatch` (Phase
-  11). Never dispatch `deploy-prod` or enable either job unless Nick asks.
+  (`PLAN.md` Phase 3+), and `deploy-prod.yml` is a manual
+  `workflow_dispatch` (`PLAN.md` Phase 11). Never dispatch `deploy-prod` or enable either job unless Nick asks.
 - **Tracking:** clankers `standards/github.md`. Issues go on the
   [Where the Hell Is it? board](https://github.com/users/nickmagruder/projects/4)
   (`gh project item-add 4 --owner nickmagruder --url <url>`).
@@ -55,7 +55,7 @@ clankers standards" in `~/.claude/clankers/registry/PROJECTS.md`.
 - `tutorial.md`: step-by-step build log
 - `memory/MEMORY.md`: agent memory index
 - `.github/workflows/`: `ci.yml` (lint, type-check, test, CDK synth, audit), `deploy-staging.yml`, `deploy-prod.yml` (both deploys disabled)
-- Code entry points: "Critical Files" below
+- Code entry points, some still planned: "Critical Files" below
 
 ---
 
