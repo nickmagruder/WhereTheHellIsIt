@@ -20,7 +20,7 @@ Upgrade to Expo SDK 58 (#15)
 - `packages/ui-mobile` has matching `react` and `react-native` dev dependencies, so the lockfile doesn't keep an older React Native
 - `pnpm audit --audit-level=high` passes: 0 high advisories, down from 3
 - Removed the `tar`, `@expo/metro-config>postcss` and `@expo/plist>@xmldom/xmldom` overrides. The `tar` one broke `expo prebuild`, which now works for Android
-- Node 22.13 or newer is required (React Native 0.88)
+- `engines.node` is now `^22.13.0 || ^24.3.0 || >=26.0.0`, the range React Native 0.88 accepts
 - Not tested: native builds, devices, iOS prebuild and NativeWind
 
 ### 2026-12-23 (2)
