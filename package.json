@@ -27,7 +27,7 @@
     "tsx": "^4.19.2",
     "turbo": "^2.3.3",
     "typescript": "^5.7.3",
-    "vitest": "^3.0.5"
+    "vitest": "^4.1.12"
   },
   "engines": {
     "node": ">=22",
@@ -35,8 +35,11 @@
   },
   "pnpm": {
     "overrides": {
-      "tar": ">=7.5.11",
-      "fast-xml-parser": ">=5.5.6"
+      "tar": "^8.2.0",
+      "fast-xml-parser": ">=5.5.6",
+      "next>postcss": "^8.5.18",
+      "@expo/metro-config>postcss": "^8.5.18",
+      "@expo/plist>@xmldom/xmldom": "^0.8.15"
     }
   }
 }

@@ -337,7 +337,20 @@ Neither can be fixed by upgrading our direct dependencies — the owning package
 
 After adding this, run `pnpm install` to regenerate the lockfile. The overrides get written into `pnpm-lock.yaml` and CI then picks them up via `--frozen-lockfile`.
 
-The `tar` jump from v6 → v7 is a major version, but `@expo/cli` uses tar only for package extraction (trusted npm registry sources), so the API surface it relies on is stable across versions. Confirm by running `pnpm turbo test` after install — if @expo/cli breaks, the error will surface there.
+**Correction (2026-12-23):** forcing a newer major version of `tar` is not safe for `@expo/cli` 0.22. It reads `tar`'s default export, which `tar` 7 and later don't have, so unpacking a template (for example in `expo prebuild`) should fail. `pnpm turbo test` doesn't catch this, because no test runs that code. We keep the override for the security fixes and expect an Expo SDK upgrade to resolve it.
+
+### Later: a bigger audit cleanup (2026-12-23)
+
+Nine months later the same audit reported 128 high and critical advisories. Overriding all of them would have been hard to maintain, so we worked in this order:
+
+1. **Raise direct dependencies first.** `next`, `aws-cdk-lib` and `aws-cdk` stayed on their current major version. `vitest` (4), `zod` (4), `drizzle-orm` (0.45) and `@graphql-codegen/cli` (7) only had fixes in a newer one.
+2. **Refresh transitive packages in the lockfile.** Add a temporary override, run `pnpm install --lockfile-only`, remove the override and install again. pnpm keeps the patched version wherever the parent's range allows it, so no permanent override is needed.
+3. **Override only what a parent pins to a vulnerable version**, and scope it to that parent, as in `"next>postcss"`.
+
+Two things needed a change along the way:
+
+- zod 4 removed `ZodError.errors`, so `packages/config/src/env.ts` reads `error.issues`.
+- The `aws-cdk` CLI must be new enough to read what `aws-cdk-lib` writes, so raise both together. Otherwise `cdk synth` stops with "Cloud assembly schema version mismatch".
 
 ### Gotcha: pnpm version conflict in CI
 

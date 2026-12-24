@@ -4,7 +4,7 @@ A cross-platform app for tracking physical items and their locations, with photo
 
 **Stack:** React Native (Expo) + Next.js · AWS AppSync (GraphQL) · Aurora Serverless v2 (PostgreSQL) · AWS Cognito · AWS CDK
 
-See `tutorial.md` for a step-by-step build log and `CLAUDE.md` for the full architecture reference.
+See `tutorial.md` for a step-by-step build log and `AGENTS.md` for the full architecture reference.
 
 ---
 
@@ -12,14 +12,23 @@ See `tutorial.md` for a step-by-step build log and `CLAUDE.md` for the full arch
 
 > Newest entries at top.
 
-### 2026-11-23
+### 2026-12-23 (2)
 
 Follow clankers standards (#6)
 
-- Agents now follow the standard git flow from clankers: they branch, commit, push and open the PR, request its AI review, and Nick merges. "Git is handled by the user" is gone
-- `AGENTS.md` checks clankers first and keeps only this repo's facts (changelog order, PLAN.md marks, the board); the end-of-task steps point to clankers
-- Agent memory lives in a tracked `memory/` folder (`memory/local/` gitignored), never a tool's own store
-- New `AGENTS.md` holds the shared rules for every agent (Codex and Copilot read it too): clankers pointer, stack, working rules (squash merges, disabled deploys and never dispatching `deploy-prod`, the board's `gh project item-add` command), memory. `CLAUDE.md` imports it and both memory indexes, then keeps the architecture reference
+- Agents follow the standard git flow in clankers `standards/git.md`: branch, commit, push, open the PR and get an AI review. "Git is handled by the user" is gone
+- `AGENTS.md` working rules keep only this repo's facts: public repo, disabled deploys, the project board, changelog order and PLAN.md marks. The end-of-task steps point to clankers
+- `AGENTS.md` also lists the key files, and tells tools that don't load the global rules to read them first
+
+### 2026-12-23
+
+Fix most of the `pnpm audit` failure (#11)
+
+- Raised direct dependencies: `next` 15.5.31, `aws-cdk-lib` 2.279.0 with the matching `aws-cdk` CLI, `vitest` 4, `zod` 4, `drizzle-orm` 0.45 and `@graphql-codegen/cli` 7
+- Refreshed vulnerable transitive packages in the lockfile
+- Overrides: `tar` raised to `^8.2.0`; added scoped ones for `postcss` (under `next` and `@expo/metro-config`) and `@xmldom/xmldom` (under `@expo/plist`)
+- `validateEnv` uses zod 4's `error.issues`, and now has tests
+- Still open: 3 high advisories in `image-size` and `decode-uri-component`, which come in through Expo SDK 52
 
 ### 2026-03-17 (7)
 

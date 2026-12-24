@@ -15,14 +15,14 @@
     "deploy:prod": "cdk deploy --all --context env=prod --require-approval broadening"
   },
   "dependencies": {
-    "aws-cdk-lib": "^2.180.0",
+    "aws-cdk-lib": "^2.260.0",
     "cdk-nag": "^2.32.0",
     "constructs": "^10.4.2",
     "source-map-support": "^0.5.21"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
-    "aws-cdk": "^2.180.0",
+    "aws-cdk": "^2.1149.0",
     "tsx": "^4.19.2"
   }
 }

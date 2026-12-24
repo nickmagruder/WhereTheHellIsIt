@@ -584,7 +584,7 @@ apps/web/
 
 Import `packages/tokens/global.css` via Tailwind v4's `@import` and `@theme`. Violet theme CSS variables become Tailwind utility classes (`bg-primary`, `text-foreground`, etc.).
 
-**File:** `packages/tokens/global.css` — create the full Violet theme CSS (as defined in CLAUDE.md ADR-005).
+**File:** `packages/tokens/global.css` — create the full Violet theme CSS (as defined in AGENTS.md ADR-005).
 
 ### ⬜ 5.3 Auth Integration
 
