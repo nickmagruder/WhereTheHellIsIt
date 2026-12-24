@@ -31,7 +31,7 @@ clankers standards" in `~/.claude/clankers/registry/PROJECTS.md`.
 ## Working Rules
 
 - **Git, PRs and AI review:** clankers `standards/git.md`. CI (`ci.yml`)
-  runs on every PR; for its `pnpm audit` failure see #15.
+  runs on every PR.
 - **This repo is public:** keep secrets, personal details and local
   settings out of every tracked file, `AGENTS.md`, `CLAUDE.md` and
   `memory/` included.
@@ -246,10 +246,10 @@ where-the-hell-is-it/
 │   │           ├── auth.ts         # httpOnly cookie token storage
 │   │           └── photo-upload.ts
 │   │
-│   └── mobile/                 # Expo SDK 52+ managed workflow
+│   └── mobile/                 # Expo SDK 58 managed workflow
 │       └── src/
 │           ├── screens/        # ItemList, ItemDetail, AddItem, Spaces
-│           ├── navigation/     # Expo Router v3 (file-based)
+│           ├── navigation/     # Expo Router (file-based)
 │           └── lib/
 │               ├── appsync-client.ts
 │               ├── auth.ts     # expo-auth-session + expo-secure-store

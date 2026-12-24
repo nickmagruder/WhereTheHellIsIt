@@ -2,7 +2,7 @@
   "name": "@wthi/mobile",
   "version": "0.0.1",
   "private": true,
-  "description": "Expo SDK 52+ managed workflow React Native mobile application",
+  "description": "Expo SDK 58 managed workflow React Native mobile application",
   "main": "expo-router/entry",
   "scripts": {
     "lint": "eslint src --ext .ts,.tsx",
@@ -13,12 +13,19 @@
     "build:android": "eas build --platform android"
   },
   "dependencies": {
-    "expo": "^52.0.0",
-    "expo-router": "^4.0.0",
-    "react": "^18.3.1",
-    "react-native": "^0.76.7"
+    "@expo/metro-runtime": "~58.0.19",
+    "expo": "~58.1.5",
+    "expo-constants": "~58.0.16",
+    "expo-linking": "~58.0.18",
+    "expo-router": "~58.1.2",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.31.0"
   },
   "devDependencies": {
-    "@types/react": "^18.3.18"
+    "@react-native/metro-config": "0.88.2",
+    "@types/react": "~19.3.0"
   }
 }
